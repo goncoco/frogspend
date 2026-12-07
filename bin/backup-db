@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Uso: backup-db [--taildrop <dispositivo>]
+# Vuelca la BBDD de finanzas a ~/backups/finanzas/ (rotación: 14 días) y,
+# con --taildrop, además lo envía a un dispositivo de tu tailnet. Pensado
+# para cron diario; idempotente y silencioso si todo va bien, ruidoso si algo falla.
+
+proyecto_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+backup_dir="${HOME}/backups/finanzas"
+timestamp="$(date +%Y-%m-%d_%H%M%S)"
+archivo="${backup_dir}/finanzas_${timestamp}.sql.gz"
+retencion_dias=14
+
+mkdir -p "$backup_dir"
+
+# Evitar dos ejecuciones solapadas (cron + manual)
+exec 9>"${backup_dir}/.lock"
+flock -n 9 || { echo "backup-db: ya hay un backup en curso" >&2; exit 1; }
+
+cd "$proyecto_dir"
+
+docker compose exec -T db pg_dump -U finanzas --no-owner finanzas | gzip > "$archivo"
+
+# Un dump vacío o truncado es peor que ninguno: verificar antes de dar por bueno
+if [ "$(stat -c%s "$archivo")" -lt 1024 ] || ! zcat "$archivo" | tail -5 | grep -q "PostgreSQL database dump complete"; then
+  echo "backup-db: el dump ${archivo} parece truncado o vacío. NO se rota nada." >&2
+  exit 1
+fi
+
+# Rotación: borrar solo dumps nuestros más viejos que la retención
+find "$backup_dir" -name "finanzas_*.sql.gz" -mtime "+${retencion_dias}" -delete
+
+if [ "${1:-}" = "--taildrop" ]; then
+  destino="${2:?--taildrop necesita el nombre del dispositivo}"
+  tailscale file cp "$archivo" "${destino}:"
+  echo "Enviado a '${destino}' por Taildrop (cae en su carpeta de Descargas)."
+fi
+
+echo "OK ${archivo} ($(du -h "$archivo" | cut -f1))"

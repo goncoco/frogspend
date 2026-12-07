@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Uso: verify-dump [dump.sql.gz]   (por defecto, el último de ~/backups/finanzas/)
+# Restaura el dump en una base temporal del mismo Postgres y compara los
+# recuentos por tabla con la base viva. Solo recuentos: nunca filas ni importes.
+# Para otro entorno: COMPOSE_PROJECT_NAME=finanzas-dev verify-dump <dump>
+
+proyecto_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+dump="${1:-$(ls -t "${HOME}/backups/finanzas"/finanzas_*.sql.gz | head -1)}"
+tmp_db=finanzas_restore_check
+
+cd "$proyecto_dir"
+
+psql() { docker compose exec -T db psql -U finanzas -v ON_ERROR_STOP=1 "$@"; }
+counts() {
+  psql -d "$1" -At -c "select table_name from information_schema.tables
+                       where table_schema = 'public' and table_type = 'BASE TABLE' order by 1" < /dev/null |
+    while read -r t; do echo "$t $(psql -d "$1" -At -c "select count(*) from \"$t\"" < /dev/null)"; done
+}
+
+psql -d postgres -q -c "DROP DATABASE IF EXISTS ${tmp_db}" -c "CREATE DATABASE ${tmp_db}" < /dev/null
+trap 'psql -d postgres -q -c "DROP DATABASE IF EXISTS ${tmp_db}" < /dev/null' EXIT
+zcat "$dump" | psql -d "$tmp_db" -q > /dev/null
+
+live="$(counts finanzas)"
+restored="$(counts "$tmp_db")"
+echo "$live"
+if [ "$live" != "$restored" ]; then
+  echo "verify-dump: el dump ${dump} NO reproduce la base viva:" >&2
+  diff <(echo "$live") <(echo "$restored") >&2 || true
+  exit 1
+fi
+echo "OK ${dump}: recuentos idénticos a la base viva"

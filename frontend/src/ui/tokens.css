@@ -1,0 +1,99 @@
+/* Tokens de Pizarra ftalo: docs/estilo/guia.md. Los componentes solo usan estas variables. */
+:root {
+  color-scheme: light;
+  --bg: #eef3f3;
+  --surface: #ffffff;
+  --ink: #10262b;
+  --muted: #50676b;
+  --line: #d0dcdd;
+  --accent: #0e6b7f;
+  --accent-ink: #ffffff;
+  --accent-soft: #dcedf0;
+  --accent-inverse: #59bfd3; /* acento sobre fondo tinta (píldora) */
+  --pos: #1b7f4f;
+  --neg: #c42f2f;
+  --bubble-ink: #ffffff;
+  --track: #c5d3d5;
+  --tint: 24%;
+  --edge: 70%;
+  --hint-tint: 53%;
+  --scrim: rgba(16, 38, 43, 0.38); /* velo bajo la hoja inferior */
+
+  --font: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  --r-card: 16px;
+  --r-ctl: 12px;
+  --r-round: 999px;
+  --gutter: 14px;
+  --touch: 44px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0a1518;
+    --surface: #122127;
+    --ink: #e2ecec;
+    --muted: #8da3a6;
+    --line: #23373c;
+    --accent: #59bfd3;
+    --accent-ink: #0a1518;
+    --accent-soft: #163540;
+    --accent-inverse: #0e6b7f;
+    --pos: #5ccb97;
+    --neg: #ff7b72;
+    --bubble-ink: #0a1518;
+    --track: #2c4247;
+    --tint: 20%;
+    --edge: 45%;
+    --hint-tint: 44%;
+    --scrim: rgba(3, 9, 11, 0.62);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 var(--font);
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

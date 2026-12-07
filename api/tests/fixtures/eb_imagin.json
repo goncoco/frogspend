@@ -1,0 +1,18 @@
+[
+  {"entry_reference": "im-0001", "status": "BOOK", "credit_debit_indicator": "DBIT",
+   "transaction_amount": {"amount": "10.50", "currency": "EUR"}, "booking_date": "2026-11-20", "value_date": "2026-11-20",
+   "remittance_information": ["MERCADONA STA. M"], "bank_transaction_code": {"code": "PMNT"},
+   "debtor_account": {"iban": "ES0000000000000000000001"}},
+  {"entry_reference": "im-0002", "status": "BOOK", "credit_debit_indicator": "CRDT",
+   "transaction_amount": {"amount": "24.00", "currency": "EUR"}, "booking_date": "2026-11-21", "value_date": "2026-11-21",
+   "remittance_information": ["Cena viernes"], "bank_transaction_code": {"code": "PMNT"},
+   "debtor": {"name": "PABLO;GIL SANZ"}, "creditor_account": {"iban": "ES0000000000000000000001"}},
+  {"entry_reference": "im-0003", "status": "BOOK", "credit_debit_indicator": "DBIT",
+   "transaction_amount": {"amount": "15.00", "currency": "EUR"}, "booking_date": "2026-11-21", "value_date": "2026-11-21",
+   "remittance_information": ["BIZUM ENVIADO A ANA GARCIA"], "bank_transaction_code": {"code": "PMNT"},
+   "creditor": {"name": "ANA;GARCIA LOPEZ"}, "debtor_account": {"iban": "ES0000000000000000000001"}},
+  {"entry_reference": "im-0004", "status": "BOOK", "credit_debit_indicator": "CRDT",
+   "transaction_amount": {"amount": "1500.00", "currency": "EUR"}, "booking_date": "2026-11-22", "value_date": "2026-11-22",
+   "remittance_information": ["TRANSFERENCIA"], "bank_transaction_code": {"code": "PMNT"},
+   "debtor": {"name": "EMPRESA INVENTADA SL"}, "creditor_account": {"iban": "ES0000000000000000000001"}}
+]

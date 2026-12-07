@@ -1,0 +1,367 @@
+/* Ajustes e Importar (guía: Ajustes, Importar) */
+.settings {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.settings-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px var(--gutter) 18px;
+}
+.bar + .settings-scroll .settings-page {
+  padding-top: 2px;
+}
+.settings-page h1 {
+  margin: 4px 0 0;
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 800;
+}
+.snote {
+  margin: -4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Lista de secciones */
+.slist {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  overflow: hidden;
+}
+.srow {
+  width: 100%;
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+}
+.srow:first-child {
+  border-top: 0;
+}
+.srow > svg {
+  flex: none;
+  color: var(--accent);
+}
+.srow[aria-disabled="true"] {
+  cursor: default;
+}
+.srow[aria-disabled="true"] b {
+  color: var(--muted);
+}
+.sm {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.sm b {
+  font-weight: 600;
+  font-size: 15px;
+}
+.sm small {
+  font-size: 13px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.srow .chev {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+/* Cajas de Importar */
+.kv {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.kv.err {
+  border-color: var(--neg);
+}
+.kt {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px 4px;
+  font-weight: 700;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.kv.err .kt {
+  color: var(--neg);
+}
+.kt small {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.kr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: var(--touch);
+  padding: 0 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.kv > .kr:first-child {
+  border-top: 0;
+}
+.kt + .kr {
+  border-top: 0;
+}
+.kr b {
+  font-weight: 700;
+}
+.kl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.kl svg {
+  color: var(--accent);
+}
+.kmsg {
+  margin: 0;
+  padding: 0 14px 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.busy {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Ajustes › Reglas (guía: Lista de Reglas, Hoja de regla, Hoja Reaplicar) */
+.lrow .chev {
+  color: var(--muted);
+  font-size: 18px;
+}
+.lrow.off .lm b {
+  color: var(--muted);
+}
+.rule-icon {
+  flex: none;
+  display: flex;
+  color: var(--c);
+}
+.phead h1 {
+  margin: 4px 0 0;
+}
+/* Fila de elección: lo elegido y «Cambiar» */
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 4px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--bg);
+}
+.pick > svg {
+  flex: none;
+  color: var(--c);
+}
+.pick b {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+/* Caja con interruptor (y detalle debajo) */
+.rbox {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--bg);
+}
+.rsw {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 4px 8px 4px 12px;
+}
+.rsw .switch {
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+  text-align: left;
+}
+.rsw-detail {
+  margin: -6px 12px 10px 58px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+/* Pregunta de hoja */
+.bigq {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.sheet-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+/* Paso 6b-2 · Categorías */
+/* La casilla a su tamaño real de Clasificar: la hoja tiene el mismo ancho útil que la cuadrícula */
+.cprev {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: center;
+}
+.cprev .cprev-btn {
+  grid-column: 2 / -1;
+  justify-self: start;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.uses {
+  margin: 0;
+  font-size: 14px;
+}
+.lock {
+  margin: 0;
+  padding: 10px 12px;
+  min-height: 56px;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.swatches,
+.icons {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.swatch {
+  min-height: var(--touch);
+  border: 0;
+  border-radius: 999px;
+  background: var(--c);
+}
+.swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink);
+}
+.icn {
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--bg);
+  color: var(--c);
+  display: grid;
+  place-items: center;
+}
+.icn[aria-pressed="true"] {
+  border: 2px solid var(--c);
+  background: color-mix(in srgb, var(--c) var(--hint-tint), var(--surface));
+}
+/* Paso 7a · Bancos: una caja por banco */
+.bk {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.bk .bank {
+  margin-bottom: 0;
+}
+.facts {
+  display: flex;
+  flex-direction: column;
+}
+.fr {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 40px;
+  padding: 9px 2px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.fr:first-child {
+  border-top: 0;
+}
+.fr span {
+  flex: none;
+  color: var(--muted);
+}
+.fr b {
+  font-weight: 700;
+  text-align: right;
+}
+.fr b.bad,
+.bmsg.bad {
+  color: var(--neg);
+}
+.bmsg {
+  margin: 0 2px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.bmsg.bad {
+  font-weight: 600;
+}
+.bwait {
+  margin: -2px 2px 0;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.sheet-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.sheet-list b,
+.sheet-note b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.srow small.bad {
+  color: var(--neg);
+  font-weight: 600;
+}

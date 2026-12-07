@@ -1,0 +1,585 @@
+/* Pantalla Clasificar: guía · Tarjeta de movimiento, Casilla de categoría, piezas A-C del paso 3 */
+.classify {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 10px;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 4px 2px;
+}
+.count {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Tarjeta: se lleva todo el alto que sobra y nunca hace scroll */
+.card {
+  flex: 1;
+  min-height: 0;
+  margin: 4px var(--gutter) 0;
+  padding: 14px 18px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  overflow: hidden;
+}
+.bank {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 0 12px 0 10px;
+  margin-bottom: 6px;
+  border-radius: var(--r-round);
+  background: var(--accent-soft);
+  font-weight: 800;
+  font-size: 15px;
+}
+.bank svg {
+  color: var(--accent);
+}
+.amount {
+  font-size: 46px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+.merchant {
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.when {
+  font-size: 15px;
+}
+.route,
+.raw {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.raw {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ctx {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.ctx-icon {
+  display: inline-flex;
+  color: var(--c);
+}
+.rule {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.rule b {
+  color: var(--ink);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.rule .switch {
+  min-height: 40px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.opts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px var(--gutter) 0;
+}
+
+/* Cuadrícula de categorías */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px var(--gutter) 0;
+}
+.tile {
+  min-width: 0;
+  min-height: 56px;
+  padding: 6px 4px;
+  border: 1px solid color-mix(in srgb, var(--c) var(--edge), var(--surface));
+  border-radius: var(--r-ctl);
+  background: color-mix(in srgb, var(--c) var(--tint), var(--surface));
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1.1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.tile svg {
+  flex: none;
+  color: var(--c);
+}
+.tile:active {
+  transform: scale(0.97);
+}
+.tile.wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  gap: 8px;
+  min-height: 48px;
+}
+.grid.income .tile:not(.wide) {
+  min-height: 72px;
+}
+.tile.hint {
+  border: 2px solid var(--c);
+  background: color-mix(in srgb, var(--c) var(--hint-tint), var(--surface));
+  padding: 5px 3px; /* el borde de 2 px no le quita sitio al nombre («Suscripciones») */
+}
+.tile.off {
+  opacity: 0.45;
+  cursor: default;
+}
+.grid.tight .tile {
+  min-height: 50px;
+}
+.grid.tight .tile.wide {
+  min-height: 46px;
+}
+
+/* La tarjeta se encoge antes que cortarse (aviso de regla, regla con importe, pantallas bajas) */
+.card {
+  container-type: size;
+}
+@container (max-height: 290px) {
+  .card .amount {
+    font-size: 36px;
+    margin-bottom: 2px;
+  }
+  .card .bank {
+    min-height: 26px;
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+  .card .merchant {
+    font-size: 19px;
+  }
+  .card {
+    gap: 4px;
+  }
+}
+@container (max-height: 220px) {
+  .card .amount {
+    font-size: 30px;
+  }
+  .card .when {
+    font-size: 14px;
+  }
+  .card .route {
+    display: none;
+  }
+}
+/* Ninguna línea se aplasta a media altura: si no cabe, se quitan las menos importantes y, si aun así
+   sobra, se corta por abajo (safe), nunca el banco ni el importe por arriba. Visto en un iPhone con
+   Safari, donde una transferencia con botones de persona dejaba la tarjeta en 94 px. */
+.card {
+  justify-content: safe center;
+}
+.card > * {
+  flex-shrink: 0;
+}
+@container (max-height: 180px) {
+  .card .ctx {
+    display: none;
+  }
+  .card .bank {
+    margin-bottom: 0;
+  }
+}
+@container (max-height: 150px) {
+  .card .raw {
+    display: none;
+  }
+}
+@container (max-height: 130px) {
+  .card .bank {
+    display: none;
+  }
+  .card .amount {
+    font-size: 28px;
+  }
+  .card .merchant {
+    -webkit-line-clamp: 1;
+  }
+}
+/* Pantallas bajas (Safari con sus barras): casillas y botones de persona a 46 y 44 px, sin bajar del mínimo táctil */
+@media (max-height: 760px) {
+  .tile,
+  .grid.tight .tile {
+    min-height: 46px;
+  }
+  .tile.wide,
+  .grid.tight .tile.wide {
+    min-height: 44px;
+  }
+  .person-chip {
+    min-height: 44px;
+  }
+  .people-label {
+    margin-top: 6px;
+  }
+}
+
+/* Pieza C: aplicar la regla nueva a los pendientes, en una sola fila */
+.banner {
+  margin: 4px var(--gutter) 0;
+  padding: 4px 0 4px 12px;
+  min-height: 52px;
+  border-radius: var(--r-ctl);
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.banner p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.banner p b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.banner p small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.banner .btn {
+  flex: none;
+  padding: 0 14px;
+}
+.banner-x {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* Pieza B: lista de pendientes */
+.list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.list-undo {
+  padding: 4px var(--gutter) 8px;
+}
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--gutter);
+  overflow-y: auto;
+  flex: 1;
+}
+.row {
+  width: 100%;
+  min-height: 56px;
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+}
+.row-day {
+  color: var(--muted);
+  font-size: 13px;
+}
+.row-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.row-name {
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.row-bank {
+  color: var(--muted);
+  font-size: 13px;
+}
+.row-amount {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+/* Paso 4 · Botones de persona (A1): fila propia bajo la tarjeta, solo en Bizums y transferencias */
+.people-label {
+  margin: 8px var(--gutter) 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.people {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 62px;
+  gap: 8px;
+  padding: 6px var(--gutter) 0;
+}
+.person-chip {
+  min-width: 0;
+  min-height: 48px;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.15;
+  text-align: center;
+}
+.person-chip b,
+.person-chip small {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.person-chip b {
+  font-size: 14px;
+  font-weight: 700;
+}
+.person-chip small {
+  font-size: 12px;
+  font-weight: 700;
+}
+.muted {
+  color: var(--muted);
+}
+.person-chip.hint {
+  border: 2px solid var(--accent);
+  background: var(--accent-soft);
+}
+.person-chip.other {
+  grid-column: 4;
+  color: var(--muted);
+}
+.person-chip:active {
+  transform: scale(0.97);
+}
+
+/* Casilla Devolución y su modo */
+.tile.alt {
+  --c: var(--muted);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.alt-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  line-height: 1.2;
+}
+.alt-text small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.refund-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 6px 0 calc(var(--gutter) + 2px);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Cuadrícula mini de las hojas: mismo orden y pista que la principal */
+.grid.mini {
+  padding: 0;
+}
+.grid.mini .tile {
+  min-height: 50px;
+  font-size: 12.5px;
+  gap: 3px;
+}
+.grid.mini.income .tile:not(.wide) {
+  min-height: 56px;
+}
+.tile[aria-disabled="true"] {
+  opacity: 0.35;
+  transform: none;
+  cursor: default;
+}
+
+/* Hoja Dividir */
+.split-rows {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--bg);
+}
+.split-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 52px;
+  padding: 4px 4px 4px 12px;
+  border-top: 1px solid var(--line);
+}
+.split-row:first-child {
+  border-top: 0;
+}
+.split-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.split-name small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.split-mine {
+  flex: none;
+  width: 84px;
+  padding-right: 38px;
+  box-sizing: content-box;
+  text-align: right;
+  font-weight: 700;
+}
+.split-fixed {
+  flex: none;
+  width: 72px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.split-switch .switch {
+  flex: none;
+}
+.split-remove {
+  flex: none;
+  width: 32px;
+  min-height: var(--touch);
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 20px;
+}
+.split-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.split-cat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: -4px;
+}
+
+/* Selector de persona */
+.picker-list {
+  display: flex;
+  flex-direction: column;
+}
+.picker-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 4px 2px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+}
+.picker-row:first-child {
+  border-top: 0;
+}
+.picker-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.picker-sub {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.picker-row.create .picker-name {
+  font-weight: 700;
+  color: var(--accent);
+}
+.ink {
+  color: var(--ink);
+}

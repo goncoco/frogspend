@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Uso: comprobar-mes AAAA-MM
+# Criterio 7 de la spec (§12): calcula las cifras del Inicio de ese mes con una consulta
+# SQL escrita a mano (api/app/sql/comprobar_mes.sql), para compararlas con la app.
+# Solo saca agregados. Para el entorno de dev: COMPOSE_PROJECT_NAME=finanzas-dev comprobar-mes …
+
+mes="${1:?Uso: comprobar-mes AAAA-MM}"
+[[ "$mes" =~ ^[0-9]{4}-(0[1-9]|1[0-2])$ ]] || { echo "comprobar-mes: «$mes» no es AAAA-MM" >&2; exit 1; }
+
+desde="${mes}-01"
+hasta="$(date -d "${desde} +1 month -1 day" +%F)"
+proyecto_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$proyecto_dir"
+
+echo "Cifras de ${desde} a ${hasta}:"
+docker compose exec -T db psql -U finanzas -d finanzas -X -q -A -F ' = ' -t \
+  -v ON_ERROR_STOP=1 -v desde="$desde" -v hasta="$hasta" < api/app/sql/comprobar_mes.sql

@@ -1,0 +1,5 @@
+Tipo,Producto,Fecha de inicio,Fecha de finalización,Descripción,Importe,Comisión,Divisa,State,Saldo
+Pago con tarjeta,Actual,2026-07-01 09:12:44,2026-07-01 09:12:45,Mercadona,-23.45,0.00,EUR,COMPLETADO,476.55
+Recargas,Actual,2026-07-02 10:00:00,2026-07-02 10:00:01,Payment from Alex Martin Ruiz,300.00,0.00,EUR,COMPLETADO,776.55
+Pago con tarjeta,Actual,2026-07-05 14:00:00,2026-07-05 14:00:01,Duplicated Charge Store,-9.99,0.00,EUR,DEVUELTO,776.55
+Transferir,Actual,2026-07-06 12:00:00,2026-07-06 12:00:02,To EUR Savings,-100.00,1.00,EUR,COMPLETADO,675.55

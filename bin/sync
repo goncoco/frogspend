@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Uso: sync
+# Una pasada del sync con Enable Banking (§5.2 de la spec v2), pensada para el cron
+# diario del host. Una pasada al día por cuenta: si hoy ya se pasó (cron o botón
+# «Sincronizar»), no vuelve a llamar al banco. Los fallos del banco quedan en
+# sync_runs y los enseña Ajustes › Bancos; aquí solo se registra qué pasó, sin datos.
+
+proyecto_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+log_dir="${HOME}/logs"
+mkdir -p "$log_dir"
+
+# Evitar dos pasadas solapadas (cron + manual)
+exec 9>"${log_dir}/.finanzas-sync.lock"
+flock -n 9 || { echo "sync: ya hay una pasada en curso" >&2; exit 1; }
+
+cd "$proyecto_dir"
+{
+  echo "== $(date -Is)"
+  docker compose exec -T api python -m app.cli sync
+} >> "${log_dir}/finanzas-sync.log" 2>&1

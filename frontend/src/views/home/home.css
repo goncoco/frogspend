@@ -1,0 +1,476 @@
+/* Inicio: guía · Selector de periodo, Aviso de pendientes, Cifras del Inicio, Barras por categoría, Gasto por mes */
+.home {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.home-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.home-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px var(--gutter) 18px;
+}
+.home-page h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Todo lo que va bajo el selector. Mientras las cifras son de otro periodo que el pedido, atenuado */
+.home-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: opacity 0.15s;
+}
+.home-body.stale {
+  opacity: 0.6;
+}
+
+/* Selector de periodo (A2): todo en una fila */
+.psel {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.psel .segmented {
+  flex: 1;
+  min-width: 0;
+}
+.psel .segmented button {
+  padding: 0 4px;
+  font-size: 13px;
+}
+.psel .arrow {
+  flex: none;
+  width: 36px;
+  min-height: var(--touch);
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+}
+.psel .arrow:disabled {
+  opacity: 0.35;
+}
+.psel .plabel {
+  flex: none;
+  min-width: 64px;
+  min-height: var(--touch);
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.cmpref {
+  margin: -8px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Aviso de pendientes (D2) */
+.pend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 12px;
+  border-radius: var(--r-ctl);
+  background: var(--accent-soft);
+}
+.pend > svg {
+  flex: none;
+  color: var(--accent);
+}
+.pend .pt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+.pend .pt b {
+  font-size: 14px;
+  font-weight: 600;
+}
+.pend .pt small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Cifras: Ahorro protagonista, Ingresos y Gasto total, que despliega normal y excepcional */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.flabel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.inc {
+  padding: 0 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-round);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 18px;
+  color: var(--muted);
+}
+.hero .big {
+  font-size: 46px;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-variant-numeric: normal;
+}
+.cmp {
+  font-size: 14px;
+  color: var(--muted);
+}
+.ftiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.ftile {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 10px 10px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.25;
+  text-align: left;
+}
+.ftile .flabel {
+  gap: 4px;
+  font-size: 12.5px;
+}
+.ftile .v {
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: normal;
+  white-space: nowrap;
+}
+.ftile .d {
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ftile.tap[aria-expanded="true"] {
+  border-color: var(--accent);
+}
+.caret {
+  margin-left: auto;
+  display: inline-grid;
+  place-items: center;
+  color: var(--muted);
+}
+.caret svg {
+  transition: transform 0.15s;
+}
+.ftile.tap[aria-expanded="true"] .caret svg {
+  transform: rotate(180deg);
+}
+.gdetail {
+  margin-top: -6px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+}
+.grow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 8px;
+  padding: 9px 12px;
+  border-top: 1px solid var(--line);
+  line-height: 1.3;
+}
+.grow:first-child {
+  border-top: 0;
+}
+.grow .gl {
+  font-size: 14px;
+  font-weight: 600;
+}
+.grow .gv {
+  font-size: 15px;
+  font-weight: 700;
+  text-align: right;
+}
+.grow .gd {
+  grid-column: 1 / -1;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Cabecera de sección y leyenda */
+.home-sect {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: opacity 0.15s;
+}
+.home-sect.loading {
+  opacity: 0.6;
+}
+.shead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.legend {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.legend .sw {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border-radius: 3px;
+  vertical-align: -1px;
+  background: var(--muted);
+}
+.legend .sw.e {
+  background: color-mix(in srgb, var(--muted) 45%, var(--surface));
+}
+.legend.accent .sw.n {
+  background: var(--accent);
+}
+.legend.accent .sw.e {
+  background: color-mix(in srgb, var(--accent) 45%, var(--surface));
+}
+
+/* Barras por categoría (E1) */
+.cbars {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.cbars-empty {
+  margin: 0;
+  padding: 10px 12px;
+  color: var(--muted);
+}
+.crow {
+  width: 100%;
+  min-height: var(--touch);
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto 14px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+.crow:active {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+.cname {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cname svg {
+  flex: none;
+  color: var(--c);
+}
+.ctrack {
+  height: 12px;
+  display: flex;
+  gap: 2px;
+}
+.ctrack i {
+  display: block;
+  min-width: 2px;
+  height: 100%;
+}
+.ctrack i:last-child {
+  border-radius: 0 4px 4px 0;
+}
+.ctrack .n {
+  background: var(--c);
+}
+.ctrack .e {
+  background: color-mix(in srgb, var(--c) 45%, var(--surface));
+}
+.cval {
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+.chev {
+  font-size: 18px;
+  line-height: 1;
+  color: var(--muted);
+}
+.ctot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  padding: 6px 22px 4px 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Gasto por mes: columnas de normal y excepcional en dos pasos de ftalo (validados con dataviz) */
+.mchart {
+  padding: 10px 10px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.mchart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.mchart .grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.mchart .tick {
+  font-size: 11px;
+  fill: var(--muted);
+}
+.mchart .tick.on {
+  font-weight: 800;
+  fill: var(--ink);
+}
+.mchart .n {
+  fill: var(--accent);
+}
+.mchart .e {
+  fill: color-mix(in srgb, var(--accent) 45%, var(--surface));
+}
+.mchart .dim {
+  opacity: 0.45;
+}
+.mchart .pend {
+  fill: var(--neg);
+}
+.mchart .hit {
+  fill: transparent;
+  pointer-events: none; /* para el teclado; el dedo va a .touch */
+}
+.mchart .touch {
+  fill: transparent;
+  cursor: pointer;
+}
+.marrow {
+  flex: none;
+  width: var(--touch);
+  min-height: var(--touch);
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+}
+.marrow:disabled {
+  opacity: 0.35;
+}
+.mchart .hit:focus-visible {
+  outline: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.msel {
+  min-height: var(--touch);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px 4px;
+}
+.msel .mt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.msel .mt b {
+  font-size: 14px;
+  font-weight: 700;
+}
+.msel .mt small,
+.mhint {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.msel .btn {
+  flex: none;
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 13.5px;
+}
+.mnote {
+  margin: 4px 2px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.mnote .dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--neg);
+  vertical-align: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret svg,
+  .home-body,
+  .home-sect {
+    transition: none;
+  }
+}
